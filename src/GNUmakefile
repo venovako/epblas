@@ -205,6 +205,7 @@ $(O)/cher2k.o $(O)/zher2k.o\
 $(O)/cherk.o $(O)/zherk.o\
 $(O)/chpmv.o $(O)/zhpmv.o\
 $(O)/chpr.o $(O)/zhpr.o\
+$(O)/chpr2.o $(O)/zhpr2.o\
 $(O)/scnrm2.o $(O)/dznrm2.o\
 $(O)/crotg.o $(O)/zrotg.o\
 $(O)/cscal.o $(O)/zscal.o\
@@ -235,6 +236,7 @@ $(O)/wher2k.o\
 $(O)/wherk.o\
 $(O)/whpmv.o\
 $(O)/whpr.o\
+$(O)/whpr2.o\
 $(O)/xwnrm2.o\
 $(O)/wrotg.o\
 $(O)/wscal.o\
@@ -266,6 +268,7 @@ $(O)/yher2k.o\
 $(O)/yherk.o\
 $(O)/yhpmv.o\
 $(O)/yhpr.o\
+$(O)/yhpr2.o\
 $(O)/qynrm2.o\
 $(O)/yrotg.o\
 $(O)/yscal.o\
@@ -925,6 +928,15 @@ $(O)/whpr.o: hhpr.F90 $(MK)
 	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL80) -DHHPR=WHPR $(PVN_WARITH) -c $< -o $@
 $(O)/yhpr.o: hhpr.F90 $(MK)
 	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL128) -DHHPR=YHPR $(PVN_YARITH) -c $< -o $@
+
+$(O)/chpr2.o: hhpr2.F90 $(MK)
+	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL32) -DHHPR2=CHPR2 $(PVN_CARITH) -c $< -o $@
+$(O)/zhpr2.o: hhpr2.F90 $(MK)
+	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL64) -DHHPR2=ZHPR2 $(PVN_ZARITH) -c $< -o $@
+$(O)/whpr2.o: hhpr2.F90 $(MK)
+	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL80) -DHHPR2=WHPR2 $(PVN_WARITH) -c $< -o $@
+$(O)/yhpr2.o: hhpr2.F90 $(MK)
+	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL128) -DHHPR2=YHPR2 $(PVN_YARITH) -c $< -o $@
 
 $(O)/scnrm2.o: ghnrm2.F90 $(MK)
 	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL32) -DGHNRM2=SCNRM2 -c $< -o $@

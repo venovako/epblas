@@ -142,7 +142,7 @@
 !> \endverbatim
 !>
 !  =====================================================================
-SUBROUTINE HHPR2(UPLO, N, ALPHA, X, INCX, Y, INCY, AP)
+PURE SUBROUTINE HHPR2(UPLO, N, ALPHA, X, INCX, Y, INCY, AP)
   IMPLICIT NONE
 #ifdef HMUL
   INTERFACE

@@ -127,7 +127,7 @@
 !> \endverbatim
 !>
 !  =====================================================================
-SUBROUTINE HHPR(UPLO, N, ALPHA, X, INCX, AP)
+PURE SUBROUTINE HHPR(UPLO, N, ALPHA, X, INCX, AP)
   IMPLICIT NONE
 #ifdef HFMA
   INTERFACE
@@ -177,6 +177,7 @@ SUBROUTINE HHPR(UPLO, N, ALPHA, X, INCX, AP)
 !     ..
 !     .. Local Scalars ..
   COMPLEX(KIND=BLAS_REAL_KIND) :: TEMP
+  REAL(KIND=BLAS_REAL_KIND) :: MALPHA
   INTEGER :: I, INFO, IX, J, JX, K, KK, KX
 !     ..
 !
@@ -211,6 +212,7 @@ SUBROUTINE HHPR(UPLO, N, ALPHA, X, INCX, AP)
 !     are accessed sequentially with one pass through AP.
 !
   KK = 1
+  MALPHA = -ALPHA
   IF (LSAME(UPLO, 'U')) THEN
 !
 !        Form  A  when upper triangle is stored in AP.
@@ -218,7 +220,7 @@ SUBROUTINE HHPR(UPLO, N, ALPHA, X, INCX, AP)
      IF (INCX .EQ. 1) THEN
         DO J = 1, N
            IF (X(J) .NE. ZERO) THEN
-              TEMP = CMPLX(ALPHA * REAL(X(J)), -ALPHA * AIMAG(X(J)), BLAS_REAL_KIND)
+              TEMP = CMPLX(ALPHA * REAL(X(J)), MALPHA * AIMAG(X(J)), BLAS_REAL_KIND)
               K = KK
               DO I = 1, J-1
                  AP(K) = HFMA(X(I), TEMP, AP(K))
@@ -234,7 +236,7 @@ SUBROUTINE HHPR(UPLO, N, ALPHA, X, INCX, AP)
         JX = KX
         DO J = 1, N
            IF (X(JX) .NE. ZERO) THEN
-              TEMP = CMPLX(ALPHA * REAL(X(JX)), -ALPHA * AIMAG(X(JX)), BLAS_REAL_KIND)
+              TEMP = CMPLX(ALPHA * REAL(X(JX)), MALPHA * AIMAG(X(JX)), BLAS_REAL_KIND)
               IX = KX
               DO K = KK, KK+J-2
                  AP(K) = HFMA(X(IX), TEMP, AP(K))
@@ -255,7 +257,7 @@ SUBROUTINE HHPR(UPLO, N, ALPHA, X, INCX, AP)
      IF (INCX .EQ. 1) THEN
         DO J = 1, N
            IF (X(J) .NE. ZERO) THEN
-              TEMP = CMPLX(ALPHA * REAL(X(J)), -ALPHA * AIMAG(X(J)), BLAS_REAL_KIND)
+              TEMP = CMPLX(ALPHA * REAL(X(J)), MALPHA * AIMAG(X(J)), BLAS_REAL_KIND)
               AP(KK) = REAL(HFMA(TEMP, X(J), AP(KK)))
               K = KK + 1
               DO I = J+1, N
@@ -271,7 +273,7 @@ SUBROUTINE HHPR(UPLO, N, ALPHA, X, INCX, AP)
         JX = KX
         DO J = 1, N
            IF (X(JX) .NE. ZERO) THEN
-              TEMP = CMPLX(ALPHA * REAL(X(JX)), -ALPHA * AIMAG(X(JX)), BLAS_REAL_KIND)
+              TEMP = CMPLX(ALPHA * REAL(X(JX)), MALPHA * AIMAG(X(JX)), BLAS_REAL_KIND)
               AP(KK) = REAL(HFMA(TEMP, X(JX), AP(KK)))
               IX = JX
               DO K = KK+1, KK+N-J

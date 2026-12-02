@@ -209,7 +209,9 @@ $(O)/chpr2.o $(O)/zhpr2.o\
 $(O)/scnrm2.o $(O)/dznrm2.o\
 $(O)/crotg.o $(O)/zrotg.o\
 $(O)/cscal.o $(O)/zscal.o\
-$(O)/csscal.o $(O)/zdscal.o
+$(O)/csrot.o $(O)/zdrot.o\
+$(O)/csscal.o $(O)/zdscal.o\
+$(O)/cswap.o $(O)/zswap.o
 ifeq ($(findstring $(REAL80),$(REAL_KINDS)),$(REAL80))
 H += \
 $(O)/iwamax.o\
@@ -240,7 +242,9 @@ $(O)/whpr2.o\
 $(O)/xwnrm2.o\
 $(O)/wrotg.o\
 $(O)/wscal.o\
-$(O)/wxscal.o
+$(O)/wxrot.o\
+$(O)/wxscal.o\
+$(O)/wswap.o
 endif # REAL80
 ifeq ($(findstring $(REAL128),$(REAL_KINDS)),$(REAL128))
 H += \
@@ -272,7 +276,9 @@ $(O)/yhpr2.o\
 $(O)/qynrm2.o\
 $(O)/yrotg.o\
 $(O)/yscal.o\
-$(O)/yqscal.o
+$(O)/yqrot.o\
+$(O)/yqscal.o\
+$(O)/yswap.o
 endif # REAL128
 
 F=\
@@ -965,6 +971,15 @@ $(O)/wscal.o: hscal.F90 $(MK)
 $(O)/yscal.o: hscal.F90 $(MK)
 	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL128) -DHSCAL=YSCAL $(PVN_YARITH) -c $< -o $@
 
+$(O)/csrot.o: hgrot.F90 $(MK)
+	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL32) -DHGROT=CSROT $(PVN_SARITH) -c $< -o $@
+$(O)/zdrot.o: hgrot.F90 $(MK)
+	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL64) -DHGROT=ZDROT $(PVN_DARITH) -c $< -o $@
+$(O)/wxrot.o: hgrot.F90 $(MK)
+	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL80) -DHGROT=WXROT $(PVN_XARITH) -c $< -o $@
+$(O)/yqrot.o: hgrot.F90 $(MK)
+	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL128) -DHGROT=YQROT $(PVN_QARITH) -c $< -o $@
+
 $(O)/csscal.o: hgscal.F90 $(MK)
 	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL32) -DHGSCAL=CSSCAL -c $< -o $@
 $(O)/zdscal.o: hgscal.F90 $(MK)
@@ -973,6 +988,15 @@ $(O)/wxscal.o: hgscal.F90 $(MK)
 	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL80) -DHGSCAL=WXSCAL -c $< -o $@
 $(O)/yqscal.o: hgscal.F90 $(MK)
 	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL128) -DHGSCAL=YQSCAL -c $< -o $@
+
+$(O)/cswap.o: hswap.F90 $(MK)
+	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL32) -DHSWAP=CSWAP -c $< -o $@
+$(O)/zswap.o: hswap.F90 $(MK)
+	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL64) -DHSWAP=ZSWAP -c $< -o $@
+$(O)/wswap.o: hswap.F90 $(MK)
+	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL80) -DHSWAP=WSWAP -c $< -o $@
+$(O)/yswap.o: hswap.F90 $(MK)
+	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL128) -DHSWAP=YSWAP -c $< -o $@
 
 clean:
 	@-rm -fv $(L)

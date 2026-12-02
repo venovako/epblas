@@ -92,7 +92,9 @@ $(O)\chpr2.obj $(O)\zhpr2.obj $(O)\yhpr2.obj \
 $(O)\scnrm2.obj $(O)\dznrm2.obj $(O)\qynrm2.obj \
 $(O)\crotg.obj $(O)\zrotg.obj $(O)\yrotg.obj \
 $(O)\cscal.obj $(O)\zscal.obj $(O)\yscal.obj \
-$(O)\csscal.obj $(O)\zdscal.obj $(O)\yqscal.obj
+$(O)\csrot.obj $(O)\zdrot.obj $(O)\yqrot.obj \
+$(O)\csscal.obj $(O)\zdscal.obj $(O)\yqscal.obj \
+$(O)\cswap.obj $(O)\zswap.obj $(O)\yswap.obj
 
 F= \
 $(O)\slamch.obj $(O)\dlamch.obj $(O)\qlamch.obj \
@@ -599,12 +601,26 @@ $(O)\zscal.obj: hscal.F90
 $(O)\yscal.obj: hscal.F90
 	$(FC) $(FCFLAGS) /DBLAS_REAL_KIND=16 /DHSCAL=YSCAL $(PVN_YARITH) /c $? /Fo$@
 
+$(O)\csrot.obj: hgrot.F90
+	$(FC) $(FCFLAGS) /DBLAS_REAL_KIND=4 /DHGROT=CSROT $(PVN_SARITH) /c $? /Fo$@
+$(O)\zdrot.obj: hgrot.F90
+	$(FC) $(FCFLAGS) /DBLAS_REAL_KIND=8 /DHGROT=ZDROT $(PVN_DARITH) /c $? /Fo$@
+$(O)\yqrot.obj: hgrot.F90
+	$(FC) $(FCFLAGS) /DBLAS_REAL_KIND=16 /DHGROT=YQROT $(PVN_QARITH) /c $? /Fo$@
+
 $(O)\csscal.obj: hgscal.F90
 	$(FC) $(FCFLAGS) /DBLAS_REAL_KIND=4 /DHGSCAL=CSSCAL /c $? /Fo$@
 $(O)\zdscal.obj: hgscal.F90
 	$(FC) $(FCFLAGS) /DBLAS_REAL_KIND=8 /DHGSCAL=ZDSCAL /c $? /Fo$@
 $(O)\yqscal.obj: hgscal.F90
 	$(FC) $(FCFLAGS) /DBLAS_REAL_KIND=16 /DHGSCAL=YQSCAL /c $? /Fo$@
+
+$(O)\cswap.obj: hswap.F90
+	$(FC) $(FCFLAGS) /DBLAS_REAL_KIND=4 /DHSWAP=CSWAP /c $? /Fo$@
+$(O)\zswap.obj: hswap.F90
+	$(FC) $(FCFLAGS) /DBLAS_REAL_KIND=8 /DHSWAP=ZSWAP /c $? /Fo$@
+$(O)\yswap.obj: hswap.F90
+	$(FC) $(FCFLAGS) /DBLAS_REAL_KIND=16 /DHSWAP=YSWAP /c $? /Fo$@
 
 clean:
 	@-DEL /F $(L)

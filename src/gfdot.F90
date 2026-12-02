@@ -195,9 +195,9 @@ PURE FUNCTION GFDOT(N, SX, INCX, SY, INCY)
 !
 !     Code for equal, positive, non-unit increments.
 !
-     NS = N*INCX
+     NS = N * INCX
      DO I = 1, NS, INCX
-        GFDOT = GFMA(REAL(SX(I),BLAS_REAL_KIND2), REAL(SY(I),BLAS_REAL_KIND2), GFDOT)
+        GFDOT = GFMA(REAL(SX(I), BLAS_REAL_KIND2), REAL(SY(I), BLAS_REAL_KIND2), GFDOT)
      END DO
   ELSE
 !
@@ -214,7 +214,7 @@ PURE FUNCTION GFDOT(N, SX, INCX, SY, INCY)
         KY = 1
      END IF
      DO I = 1, N
-        GFDOT = GFMA(REAL(SX(KX),BLAS_REAL_KIND2), REAL(SY(KY),BLAS_REAL_KIND2), GFDOT)
+        GFDOT = GFMA(REAL(SX(KX), BLAS_REAL_KIND2), REAL(SY(KY), BLAS_REAL_KIND2), GFDOT)
         KX = KX + INCX
         KY = KY + INCY
      END DO

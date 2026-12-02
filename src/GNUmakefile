@@ -138,7 +138,8 @@ $(O)/snrm2.o $(O)/dnrm2.o\
 $(O)/srotg.o $(O)/drotg.o\
 $(O)/sscal.o $(O)/dscal.o\
 $(O)/stbmv.o $(O)/dtbmv.o\
-$(O)/dsdot.o
+$(O)/dsdot.o\
+$(O)/sdsdot.o
 ifeq ($(findstring $(REAL80),$(REAL_KINDS)),$(REAL80))
 G += \
 $(O)/ixamax.o\
@@ -158,7 +159,10 @@ $(O)/xscal.o\
 $(O)/xtbmv.o\
 $(O)/xsdot.o\
 $(O)/xddot.o\
-$(O)/qxdot.o
+$(O)/qxdot.o\
+$(O)/sxsdot.o\
+$(O)/dxddot.o\
+$(O)/xqxdot.o
 endif # REAL80
 ifeq ($(findstring $(REAL128),$(REAL_KINDS)),$(REAL128))
 G += \
@@ -177,7 +181,8 @@ $(O)/qnrm2.o\
 $(O)/qrotg.o\
 $(O)/qscal.o\
 $(O)/qtbmv.o\
-$(O)/qddot.o
+$(O)/qddot.o\
+$(O)/dqddot.o
 endif # REAL128
 
 H=\
@@ -718,6 +723,17 @@ $(O)/qddot.o: gfdot.F90 $(MK)
 	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL64) -DBLAS_REAL_KIND2=$(REAL128) -DGFDOT=QDDOT -c $< -o $@
 $(O)/qxdot.o: gfdot.F90 $(MK)
 	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL80) -DBLAS_REAL_KIND2=$(REAL128) -DGFDOT=QXDOT -c $< -o $@
+
+$(O)/sdsdot.o: fgfdot.F90 $(MK)
+	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL32) -DBLAS_REAL_KIND2=$(REAL64) -DFGFDOT=SDSDOT -c $< -o $@
+$(O)/sxsdot.o: fgfdot.F90 $(MK)
+	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL32) -DBLAS_REAL_KIND2=$(REAL80) -DFGFDOT=SXSDOT -c $< -o $@
+$(O)/dxddot.o: fgfdot.F90 $(MK)
+	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL64) -DBLAS_REAL_KIND2=$(REAL80) -DFGFDOT=DXDDOT -c $< -o $@
+$(O)/dqddot.o: fgfdot.F90 $(MK)
+	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL64) -DBLAS_REAL_KIND2=$(REAL128) -DFGFDOT=DQDDOT -c $< -o $@
+$(O)/xqxdot.o: fgfdot.F90 $(MK)
+	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL80) -DBLAS_REAL_KIND2=$(REAL128) -DFGFDOT=XQXDOT -c $< -o $@
 
 $(O)/icamax.o: ihamax.F90 $(MK)
 	$(FC) $(FCFLAGS) -DBLAS_REAL_KIND=$(REAL32) -DIHAMAX=ICAMAX -c $< -o $@

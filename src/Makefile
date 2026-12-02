@@ -61,7 +61,8 @@ $(O)\snrm2.obj $(O)\dnrm2.obj $(O)\qnrm2.obj \
 $(O)\srotg.obj $(O)\drotg.obj $(O)\qrotg.obj \
 $(O)\sscal.obj $(O)\dscal.obj $(O)\qscal.obj \
 $(O)\stbmv.obj $(O)\dtbmv.obj $(O)\qtbmv.obj \
-$(O)\dsdot.obj $(O)\qddot.obj
+$(O)\dsdot.obj $(O)\qddot.obj \
+$(O)\sdsdot.obj $(O)\dqddot.obj
 
 H= \
 $(O)\icamax.obj $(O)\izamax.obj $(O)\iyamax.obj \
@@ -404,6 +405,11 @@ $(O)\dsdot.obj: gfdot.F90
 	$(FC) $(FCFLAGS) /DBLAS_REAL_KIND=4 /DBLAS_REAL_KIND2=8 /DGFDOT=DSDOT /c $? /Fo$@
 $(O)\qddot.obj: gfdot.F90
 	$(FC) $(FCFLAGS) /DBLAS_REAL_KIND=8 /DBLAS_REAL_KIND2=16 /DGFDOT=QDDOT /c $? /Fo$@
+
+$(O)\sdsdot.obj: fgfdot.F90
+	$(FC) $(FCFLAGS) /DBLAS_REAL_KIND=4 /DBLAS_REAL_KIND2=8 /DFGFDOT=SDSDOT /c $? /Fo$@
+$(O)\dqddot.obj: fgfdot.F90
+	$(FC) $(FCFLAGS) /DBLAS_REAL_KIND=8 /DBLAS_REAL_KIND2=16 /DFGFDOT=DQDDOT /c $? /Fo$@
 
 $(O)\icamax.obj: ihamax.F90
 	$(FC) $(FCFLAGS) /DBLAS_REAL_KIND=4 /DIHAMAX=ICAMAX /c $? /Fo$@

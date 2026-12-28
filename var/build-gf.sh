@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 # !!! has to be run from this directory !!!
 cd ../../libpvn/src
 gmake COMPILER=gcc COMPILER_SUFFIX=$2 NDEBUG=3 SAFE=SV2,NRM OPENMP=0 clean
